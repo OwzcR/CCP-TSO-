@@ -392,6 +392,9 @@ int main(int argc, char* argv[]) {
     std::cout << "Clientes Asignados: " << clientes_asignados_total << "/" << CANTIDAD_CLIENTES << std::endl;
     std::cout << "Costo Final (dist-sq): " << calcular_costo_total(solucion_actual) << std::endl;
     
+    auto end_total = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> duration_total = end_total - start;
+    
     // Imprimir los resultados
     std::cout << "\n--- Tiempos de Ejecución ---" << std::endl;
     std::cout << "Tiempo de Búsqueda Local (LS): " << duration_ls.count() << " segundos" << std::endl;
